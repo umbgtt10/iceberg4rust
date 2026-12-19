@@ -213,6 +213,8 @@ Required tools, none of which come with `cargo` itself:
 |---|---|
 | [`just`](https://github.com/casey/just) | `cargo install just` |
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` |
+| `cargo-grout4rust` | `cargo install cargo-grout4rust` |
+| `cargo-shuck4rust` | `cargo install cargo-shuck4rust` |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` |
 | `cargo-twin4rust` | `cargo install cargo-twin4rust` |

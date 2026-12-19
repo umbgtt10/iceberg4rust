@@ -75,6 +75,8 @@ gates in this order:
 |---|---|
 | Technology-free core | does `core` still touch no technology |
 | `cargo stern4rust` | do the house coding rules hold |
+| `cargo grout4rust` | do the house design rules hold |
+| `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -104,7 +106,8 @@ stern4rust runs **second** because its corrections are renames, file moves and
 directory splits: a layout it is about to reject is a layout the others would
 have measured for nothing. Its findings are also the cheapest to act on.
 
-All thirty-nine of its rules (cargo-stern4rust 0.24.0) are enforced, with
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+cargo-shuck4rust 0.2.0's -- are enforced, with
 nothing skipped, nothing selected and nothing unconfigured: `stern4rust.toml`
 carries no `skip` and no `rules` list, and there is no stern baseline. That
 includes `returned-mutations` (0.14.0): no `&mut` parameter in `src/`, so a
@@ -188,6 +191,8 @@ streamed output says which.
 
 `cargo install just`
 `cargo install cargo-stern4rust`
+`cargo install cargo-grout4rust`
+`cargo install cargo-shuck4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
