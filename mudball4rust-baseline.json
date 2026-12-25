@@ -1,0 +1,22 @@
+{
+  "figures": [
+    {
+      "nccd": 3.726407625886604,
+      "scope": "iceberg4rust-core"
+    },
+    {
+      "nccd": 1.9110409411585936,
+      "scope": "cargo-iceberg4rust"
+    },
+    {
+      "nccd": 1.8,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 21.534211972789773,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

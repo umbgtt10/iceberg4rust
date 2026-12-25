@@ -35,7 +35,8 @@ stage1:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace
 
-# The technology-free core, house rules, unused dependencies, duplication, CRAP,
+# The technology-free core, house rules, unused dependencies, the dependency DAG,
+# duplication, CRAP,
 # mirrored tests, the self-analysis and cargo-deny's dependency checks, run in that order.
 stage2:
     cargo xtask stage2

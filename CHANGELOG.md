@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Changed
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
 - The library's modules follow its folders as one DAG, as cargo-mudball4rust
   asks. Breaking for a dependent of `iceberg4rust-core`; what the tool
   reports does not move. Module paths, old -> new:
