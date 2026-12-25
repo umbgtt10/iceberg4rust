@@ -54,7 +54,7 @@ last digits of `risk_score` in `--json`; no text report changes.
 
 Two published crates, `iceberg4rust-core` first, sharing one version. A new
 technology need is a trait in `core/src/traits/`, an in-memory fake in
-`core/tests/support/` and an adapter in `cli/src/system/`, composed in
+`core/tests/traits/support/` and an adapter in `cli/src/system/`, composed in
 `EntryPoint`. Paths in the core are `SourcePath`s with `/` as their only
 separator, converted by `cli` at the edge; a `.rs` file whose path is not UTF-8
 fails the run instead of being scored under a lossy name. The core's errors are

@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
+use crate::traits::support::in_memory_source_tree::NotHeld;
 use iceberg4rust::workspace::source_path::SourcePath;
 use iceberg4rust::workspace::source_read_failure::SourceReadFailure;
 use std::error::Error;

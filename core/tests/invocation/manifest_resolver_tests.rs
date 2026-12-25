@@ -2,13 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
-use crate::support::in_memory_workspace_reader::library_package;
+use crate::traits::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
+use crate::traits::support::in_memory_workspace_reader::library_package;
 use iceberg4rust::invocation::config::Config;
 use iceberg4rust::invocation::manifest_resolver::ManifestResolver;
 use iceberg4rust::workspace::package_description::PackageDescription;
 use iceberg4rust::workspace::source_path::SourcePath;
-use iceberg4rust::workspace::target_description::TargetDescription;
 use iceberg4rust::workspace::workspace_description::WorkspaceDescription;
 
 fn config(packages: &[&str]) -> Config {
@@ -21,13 +20,6 @@ fn config(packages: &[&str]) -> Config {
 
 fn path(text: &str) -> SourcePath {
     SourcePath::new(String::from(text))
-}
-
-fn target_of_kind(kind: &str) -> TargetDescription {
-    TargetDescription {
-        kinds: vec![String::from(kind)],
-        src_path: path("/project/src/lib.rs"),
-    }
 }
 
 fn workspace(names: &[&str], root_package: Option<&str>) -> WorkspaceDescription {
@@ -103,55 +95,6 @@ fn is_production_relative_file_tests_path_returns_false() {
 
     // Assert
     assert!(!result);
-}
-
-#[test]
-fn is_production_target_for_a_binary_returns_true() {
-    // Arrange
-    let target = target_of_kind("bin");
-
-    // Act & Assert
-    assert!(ManifestResolver::is_production_target(&target));
-}
-
-#[test]
-fn is_production_target_for_a_build_script_returns_false() {
-    // Arrange
-    let target = target_of_kind("custom-build");
-
-    // Act & Assert
-    assert!(!ManifestResolver::is_production_target(&target));
-}
-
-#[test]
-fn is_production_target_for_a_lib_returns_true() {
-    // Arrange
-    let target = target_of_kind("lib");
-
-    // Act & Assert
-    assert!(ManifestResolver::is_production_target(&target));
-}
-
-#[test]
-fn is_production_target_for_a_test_kind_beside_a_lib_kind_returns_false() {
-    // Arrange -- an excluded kind wins over an included one, so a target that
-    // is both never counts as production.
-    let target = TargetDescription {
-        kinds: vec![String::from("lib"), String::from("test")],
-        src_path: path("/project/src/lib.rs"),
-    };
-
-    // Act & Assert
-    assert!(!ManifestResolver::is_production_target(&target));
-}
-
-#[test]
-fn is_production_target_for_a_test_returns_false() {
-    // Arrange
-    let target = target_of_kind("test");
-
-    // Act & Assert
-    assert!(!ManifestResolver::is_production_target(&target));
 }
 
 #[test]

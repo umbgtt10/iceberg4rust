@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
+use crate::traits::support::in_memory_source_tree::NotHeld;
 use iceberg4rust::invocation::parse_failure::ParseFailure;
 use iceberg4rust::invocation::run_failure::RunFailure;
-use iceberg4rust::reporting::render_failure::RenderFailure;
+use iceberg4rust::traits::render_failure::RenderFailure;
 use iceberg4rust::workspace::source_path::SourcePath;
 use iceberg4rust::workspace::source_read_failure::SourceReadFailure;
 use iceberg4rust::workspace::workspace_read_failure::WorkspaceReadFailure;

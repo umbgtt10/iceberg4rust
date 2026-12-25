@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use iceberg4rust::reporting::file_metrics::FileMetrics;
-use iceberg4rust::reporting::file_risk_report::FileRiskReport;
 use iceberg4rust::reporting::risk_ordering::RiskOrdering;
+use iceberg4rust::traits::file_metrics::FileMetrics;
+use iceberg4rust::traits::file_risk_report::FileRiskReport;
 use std::cmp::Ordering;
 
 fn report(file: &str, risk: f64) -> FileRiskReport {

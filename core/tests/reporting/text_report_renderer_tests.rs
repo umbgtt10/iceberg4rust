@@ -2,11 +2,11 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use iceberg4rust::reporting::file_metrics::FileMetrics;
-use iceberg4rust::reporting::file_risk_report::FileRiskReport;
-use iceberg4rust::reporting::private_function_report::PrivateFunctionReport;
 use iceberg4rust::reporting::report_selection::ReportSelection;
 use iceberg4rust::reporting::text_report_renderer::TextReportRenderer;
+use iceberg4rust::traits::file_metrics::FileMetrics;
+use iceberg4rust::traits::file_risk_report::FileRiskReport;
+use iceberg4rust::traits::private_function_report::PrivateFunctionReport;
 use iceberg4rust::traits::report_renderer::ReportRenderer;
 
 #[test]

@@ -5,7 +5,6 @@
 use alloc::collections::BTreeSet;
 use alloc::vec::Vec;
 
-use crate::invocation::manifest_resolver::ManifestResolver;
 use crate::workspace::source_path::SourcePath;
 use crate::workspace::target_description::TargetDescription;
 
@@ -37,8 +36,25 @@ impl SourceRootCollector {
         self.source_roots.into_iter().collect()
     }
 
+    pub fn is_production_target(target: &TargetDescription) -> bool {
+        if target
+            .kinds
+            .iter()
+            .any(|kind| matches!(kind.as_str(), "test" | "bench" | "example" | "custom-build"))
+        {
+            return false;
+        }
+
+        target.kinds.iter().any(|kind| {
+            matches!(
+                kind.as_str(),
+                "lib" | "bin" | "proc-macro" | "rlib" | "dylib" | "cdylib" | "staticlib"
+            )
+        })
+    }
+
     fn try_insert_root(&mut self, target: &TargetDescription) {
-        if !ManifestResolver::is_production_target(target) {
+        if !Self::is_production_target(target) {
             return;
         }
 

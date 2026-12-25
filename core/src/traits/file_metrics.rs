@@ -5,7 +5,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::reporting::private_function_report::PrivateFunctionReport;
+use crate::traits::private_function_report::PrivateFunctionReport;
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct FileMetrics {

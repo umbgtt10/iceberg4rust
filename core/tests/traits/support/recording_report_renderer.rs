@@ -2,11 +2,11 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use iceberg4rust::reporting::file_risk_report::FileRiskReport;
-use iceberg4rust::reporting::render_failure::RenderFailure;
-use iceberg4rust::reporting::risk_report::RiskReport;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use iceberg4rust::traits::file_risk_report::FileRiskReport;
+use iceberg4rust::traits::render_failure::RenderFailure;
 use iceberg4rust::traits::report_renderer::ReportRenderer;
+use iceberg4rust::traits::risk_report::RiskReport;
 use std::cell::RefCell;
 
 // A renderer that writes nothing a reader would want: it answers with a fixed

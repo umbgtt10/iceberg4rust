@@ -302,8 +302,10 @@ core's tests only.
 
 Whatever technology core needs is a port: a trait in `core/src/traits/`
 (`SourceTree`, `WorkspaceReader`, `ReportRenderer`), the data it speaks in
-`core/src/workspace/` or beside its user, an in-memory fake for core's tests in
-`core/tests/support/`, and the real adapter in `cli/src/system/`, composed in
+`core/src/workspace/` or beside the trait in `core/src/traits/` -- the report
+and its failure, beside `ReportRenderer` -- so the folders that implement and
+call the ports depend on `traits/`, and it on none of them; an in-memory fake for core's tests in
+`core/tests/traits/support/`, and the real adapter in `cli/src/system/`, composed in
 `cli`'s `EntryPoint`. Paths in core are `SourcePath`s, text whose only
 separator is `/`; `cli`'s `PortablePath` converts at the edge, and a `.rs` path
 that is not UTF-8 fails the run rather than being skipped. core's failures are
