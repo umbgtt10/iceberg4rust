@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- Stage 2 runs on serge4rust 0.3.6 and gates cargo-mudball4rust, right after
+  cargo-shear and before dry4rust: every import between a crate's files and
+  every dependency between the workspace's crates follows the folder tree as
+  one DAG, against `mudball4rust-baseline.json`, which holds no offence, only
+  the figures. CI installs cargo-mudball4rust.
+- The library's modules follow its folders as one DAG, as cargo-mudball4rust
+  asks. Breaking for a dependent of `iceberg4rust-core`; what the tool
+  reports does not move. Module paths, old -> new:
+  - `reporting::render_failure` -> `traits::render_failure`
+  - `reporting::risk_report` -> `traits::risk_report`
+  - `reporting::file_risk_report` -> `traits::file_risk_report`
+  - `reporting::file_metrics` -> `traits::file_metrics`
+  - `reporting::private_function_report` -> `traits::private_function_report`
+
+  The report `ReportRenderer` speaks, with what it holds, and its failure sit
+  beside the trait, so `reporting/` and `traits/` no longer import each other.
+  `ManifestResolver::is_production_target` is
+  `SourceRootCollector::is_production_target`, beside the one collector that
+  asks it, so the resolver and the collector no longer call each other; its
+  five tests moved with it.
+
 ### Removed
 - `just sync` and `cargo xtask sync`: stage 1 no longer starts with
   `cargo update`. `just ripe` plans each compatible move and the round applies

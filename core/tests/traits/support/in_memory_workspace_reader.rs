@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
+use crate::traits::support::in_memory_source_tree::NotHeld;
 use iceberg4rust::traits::workspace_reader::WorkspaceReader;
 use iceberg4rust::workspace::package_description::PackageDescription;
 use iceberg4rust::workspace::source_path::SourcePath;

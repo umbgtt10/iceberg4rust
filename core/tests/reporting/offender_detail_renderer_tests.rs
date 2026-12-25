@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use iceberg4rust::reporting::file_metrics::FileMetrics;
-use iceberg4rust::reporting::file_risk_report::FileRiskReport;
 use iceberg4rust::reporting::offender_detail_renderer::OffenderDetailRenderer;
-use iceberg4rust::reporting::private_function_report::PrivateFunctionReport;
+use iceberg4rust::traits::file_metrics::FileMetrics;
+use iceberg4rust::traits::file_risk_report::FileRiskReport;
+use iceberg4rust::traits::private_function_report::PrivateFunctionReport;
 
 fn function(name: &str, line: usize, complexity: u32, is_hidden: bool) -> PrivateFunctionReport {
     PrivateFunctionReport {

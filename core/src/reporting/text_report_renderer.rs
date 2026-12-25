@@ -5,11 +5,11 @@
 use alloc::string::String;
 use core::fmt::Write;
 
-use crate::reporting::file_risk_report::FileRiskReport;
 use crate::reporting::offender_detail_renderer::OffenderDetailRenderer;
-use crate::reporting::render_failure::RenderFailure;
-use crate::reporting::risk_report::RiskReport;
+use crate::traits::file_risk_report::FileRiskReport;
+use crate::traits::render_failure::RenderFailure;
 use crate::traits::report_renderer::ReportRenderer;
+use crate::traits::risk_report::RiskReport;
 
 // The report for a reader: the table of the visible files, what is inside each,
 // and a summary line. Pure string building; the choice of files is the

@@ -5,9 +5,9 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::reporting::private_function_report::PrivateFunctionReport;
+use crate::traits::private_function_report::PrivateFunctionReport;
 
-use crate::reporting::file_metrics::FileMetrics;
+use crate::traits::file_metrics::FileMetrics;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct FileRiskReport {

@@ -13,7 +13,6 @@ use crate::invocation::run_failure::RunFailure;
 use crate::traits::workspace_reader::WorkspaceReader;
 use crate::workspace::package_description::PackageDescription;
 use crate::workspace::source_path::SourcePath;
-use crate::workspace::target_description::TargetDescription;
 use crate::workspace::workspace_description::WorkspaceDescription;
 
 pub struct ManifestResolver<'a> {
@@ -30,23 +29,6 @@ impl<'a> ManifestResolver<'a> {
             && !relative_file.starts_with("examples/")
             && !relative_file.starts_with("benches/")
             && relative_file != "build.rs"
-    }
-
-    pub fn is_production_target(target: &TargetDescription) -> bool {
-        if target
-            .kinds
-            .iter()
-            .any(|kind| matches!(kind.as_str(), "test" | "bench" | "example" | "custom-build"))
-        {
-            return false;
-        }
-
-        target.kinds.iter().any(|kind| {
-            matches!(
-                kind.as_str(),
-                "lib" | "bin" | "proc-macro" | "rlib" | "dylib" | "cdylib" | "staticlib"
-            )
-        })
     }
 
     pub fn relative_file(base_dir: &SourcePath, file_path: &SourcePath) -> String {

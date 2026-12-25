@@ -4,7 +4,7 @@
 
 use core::cmp::Ordering;
 
-use crate::reporting::file_risk_report::FileRiskReport;
+use crate::traits::file_risk_report::FileRiskReport;
 
 pub struct RiskOrdering;
 

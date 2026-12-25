@@ -6,8 +6,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt::Write;
 
-use crate::reporting::file_risk_report::FileRiskReport;
-use crate::reporting::private_function_report::PrivateFunctionReport;
+use crate::traits::file_risk_report::FileRiskReport;
+use crate::traits::private_function_report::PrivateFunctionReport;
 
 pub struct OffenderDetailRenderer;
 

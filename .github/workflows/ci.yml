@@ -50,6 +50,7 @@ jobs:
           cargo install cargo-stern4rust
           cargo install cargo-grout4rust
           cargo install cargo-shuck4rust
+          cargo install cargo-mudball4rust
           cargo install --locked cargo-dry4rust
           cargo install cargo-crap4rust
           cargo install cargo-twin4rust

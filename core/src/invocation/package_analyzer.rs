@@ -8,8 +8,8 @@ use crate::invocation::analyzer::Analyzer;
 use crate::invocation::manifest_resolver::ManifestResolver;
 use crate::invocation::package_context::PackageContext;
 use crate::invocation::run_failure::RunFailure;
-use crate::reporting::file_risk_report::FileRiskReport;
 use crate::reporting::risk_ordering::RiskOrdering;
+use crate::traits::file_risk_report::FileRiskReport;
 use crate::traits::source_tree::SourceTree;
 use crate::workspace::source_path::SourcePath;
 

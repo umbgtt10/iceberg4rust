@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::InMemorySourceTree;
-use crate::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
-use crate::support::in_memory_workspace_reader::library_package;
-use crate::support::recording_report_renderer::RecordingReportRenderer;
+use crate::traits::support::in_memory_source_tree::InMemorySourceTree;
+use crate::traits::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
+use crate::traits::support::in_memory_workspace_reader::library_package;
+use crate::traits::support::recording_report_renderer::RecordingReportRenderer;
 use iceberg4rust::invocation::config::Config;
 use iceberg4rust::invocation::runner::Runner;
 use iceberg4rust::reporting::text_report_renderer::TextReportRenderer;

@@ -4,7 +4,7 @@
 
 use alloc::vec::Vec;
 
-use crate::reporting::file_risk_report::FileRiskReport;
+use crate::traits::file_risk_report::FileRiskReport;
 
 // What a renderer is handed: the run's numbers and its files already chosen and
 // ranked, so that no renderer decides which file is an offender. `offenders` is

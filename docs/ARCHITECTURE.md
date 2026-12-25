@@ -82,11 +82,15 @@ the `SourceTree` it was given; a file outside the production tree
 | `WorkspaceReader` | the workspace's packages and targets | `WorkspaceDescription`, `PackageDescription`, `TargetDescription` | `WorkspaceReadFailure` |
 | `ReportRenderer` | a report as text | `RiskReport` | `RenderFailure` |
 
+`RiskReport`, the `FileRiskReport`s it ranks, their `FileMetrics` and
+`PrivateFunctionReport`s, and `RenderFailure` sit in `traits/`, beside
+`ReportRenderer`, which speaks them; the workspace's data sits in `workspace/`.
+
 `SourcePath` (`workspace/source_path.rs`) is a path held as text with `/` as its
 only separator, compared by component; `cli`'s `PortablePath` converts the
 platform's paths to it. `RunFailure` (`invocation/run_failure.rs`) is the run's
 error, a variant per way to fail; a failure it passes on keeps its own message
-and cause. Core's tests implement every port in memory, in `core/tests/support/`.
+and cause. Core's tests implement every port in memory, in `core/tests/traits/support/`.
 
 ## Resolution layer (core)
 
@@ -110,7 +114,7 @@ scored, and a package with none falls back to its `src`.
   offender detail and the summary line, as one string.
 - `OffenderDetailRenderer` (`offender_detail_renderer.rs`) — per-offender
   function detail.
-- `FileRiskReport` (`file_risk_report.rs`) is the shape every surface projects.
+- `FileRiskReport` (`traits/file_risk_report.rs`) is the shape every surface projects.
   `RiskOrdering` (`risk_ordering.rs`) is the single comparator the ranking
   uses — descending score, ties broken on file name, total even when a score
   will not compare.

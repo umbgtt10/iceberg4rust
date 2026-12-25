@@ -7,7 +7,7 @@ use core::error;
 use core::fmt;
 
 use crate::invocation::parse_failure::ParseFailure;
-use crate::reporting::render_failure::RenderFailure;
+use crate::traits::render_failure::RenderFailure;
 use crate::workspace::source_read_failure::SourceReadFailure;
 use crate::workspace::workspace_read_failure::WorkspaceReadFailure;
 

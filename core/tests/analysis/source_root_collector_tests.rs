@@ -41,6 +41,17 @@ fn lib_target(src_path: &str) -> TargetDescription {
     }
 }
 
+fn path(text: &str) -> SourcePath {
+    SourcePath::new(String::from(text))
+}
+
+fn target_of_kind(kind: &str) -> TargetDescription {
+    TargetDescription {
+        kinds: vec![String::from(kind)],
+        src_path: path("/project/src/lib.rs"),
+    }
+}
+
 fn test_target(src_path: &str) -> TargetDescription {
     TargetDescription {
         kinds: vec![String::from("test")],
@@ -239,4 +250,53 @@ fn ensure_fallback_non_empty_collector_does_not_add_fallback() {
         roots,
         vec![SourcePath::new(String::from("/home/user/project/src"))]
     );
+}
+
+#[test]
+fn is_production_target_for_a_binary_returns_true() {
+    // Arrange
+    let target = target_of_kind("bin");
+
+    // Act & Assert
+    assert!(SourceRootCollector::is_production_target(&target));
+}
+
+#[test]
+fn is_production_target_for_a_build_script_returns_false() {
+    // Arrange
+    let target = target_of_kind("custom-build");
+
+    // Act & Assert
+    assert!(!SourceRootCollector::is_production_target(&target));
+}
+
+#[test]
+fn is_production_target_for_a_lib_returns_true() {
+    // Arrange
+    let target = target_of_kind("lib");
+
+    // Act & Assert
+    assert!(SourceRootCollector::is_production_target(&target));
+}
+
+#[test]
+fn is_production_target_for_a_test_kind_beside_a_lib_kind_returns_false() {
+    // Arrange -- an excluded kind wins over an included one, so a target that
+    // is both never counts as production.
+    let target = TargetDescription {
+        kinds: vec![String::from("lib"), String::from("test")],
+        src_path: path("/project/src/lib.rs"),
+    };
+
+    // Act & Assert
+    assert!(!SourceRootCollector::is_production_target(&target));
+}
+
+#[test]
+fn is_production_target_for_a_test_returns_false() {
+    // Arrange
+    let target = target_of_kind("test");
+
+    // Act & Assert
+    assert!(!SourceRootCollector::is_production_target(&target));
 }

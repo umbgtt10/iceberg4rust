@@ -4,9 +4,9 @@
 
 use alloc::vec::Vec;
 
-use crate::reporting::file_risk_report::FileRiskReport;
 use crate::reporting::risk_ordering::RiskOrdering;
-use crate::reporting::risk_report::RiskReport;
+use crate::traits::file_risk_report::FileRiskReport;
+use crate::traits::risk_report::RiskReport;
 
 pub struct ReportSelection {
     threshold: f64,

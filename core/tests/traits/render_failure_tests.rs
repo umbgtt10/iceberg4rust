@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use iceberg4rust::reporting::render_failure::RenderFailure;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use iceberg4rust::traits::render_failure::RenderFailure;
 use std::error::Error;
 
 #[test]

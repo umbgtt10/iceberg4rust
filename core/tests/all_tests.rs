@@ -5,5 +5,5 @@
 mod analysis;
 mod invocation;
 mod reporting;
-mod support;
+mod traits;
 mod workspace;

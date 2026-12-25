@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use iceberg4rust::invocation::analyzer::Analyzer;
-use iceberg4rust::reporting::file_metrics::FileMetrics;
+use iceberg4rust::traits::file_metrics::FileMetrics;
 
 fn complexity_sum(metrics: &FileMetrics) -> u32 {
     metrics

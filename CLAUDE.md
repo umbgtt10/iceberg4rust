@@ -68,7 +68,7 @@ Run gates:
 If either gate is not green, the work is not complete.
 
 Stage 1 is formatting, clippy and tests -- cargo built-ins only, so it works on
-a fresh checkout. Stage 2 is `cargo xtask stage2`, which orchestrates eight
+a fresh checkout. Stage 2 is `cargo xtask stage2`, which orchestrates these
 gates in this order:
 
 | gate | asks |
@@ -78,6 +78,7 @@ gates in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
 | `cargo twin4rust` | does every source file have a mirrored test file |
@@ -131,7 +132,22 @@ today is `proc-macro2`, declared for its `span-locations` feature: core reads
 line numbers from syn's spans, and only that feature gives a span its line.
 Pinned at 1.14.0, as CI installs it.
 
-dry4rust runs **fourth** for the same reason stern4rust runs early: removing a
+mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
+it reads, and before dry4rust, for stern4rust's reason: its corrections are
+files moved between folders and dependencies dropped. It reads every member and
+holds each import between a crate's files, and each dependency between the
+workspace's crates -- dev-dependencies included -- to one DAG that follows the
+folder tree: a subfolder never imports its parent folder's own files, and no
+folder's entries depend on each other in a loop. It ranks each crate and the
+workspace by NCCD, each file counted as its functions, and fails on an offence
+or a figure beyond `mudball4rust-baseline.json`. The repository reached zero
+offences when the gate arrived (2026-12-25): the report `ReportRenderer` speaks
+moved into `core/src/traits/` beside it, and `is_production_target` from
+`ManifestResolver` to `SourceRootCollector`, its one caller. The baseline holds
+no offence, only the figures. Re-record it only to record figures lower, with
+the owner's permission: `cargo mudball4rust --write-baseline`.
+
+dry4rust runs **after mudball4rust** for the same reason stern4rust runs early: removing a
 duplicate moves code between files, which changes what the three behind it
 measure. It makes one run over the workspace with the trees it must not judge
 excluded -- `xtask`, which is not published, and every `tests/`, which repeat
@@ -193,6 +209,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
@@ -211,7 +228,7 @@ orchestration in Rust rather than shell text-parsing. `.github/workflows/ci.yml`
 runs both stages on all three for every pull request and every push to `main`.
 
 The gates come from serge4rust, the house's gates as a library, from crates.io
-as `serge4rust = "0.3.3"`: the gates, the stage that runs them, the command
+as `serge4rust = "0.3.6"`: the gates, the stage that runs them, the command
 runner, the failures, crap4rust's report and the commit scoring. `xtask` keeps
 `main.rs`, which configures them with this repository's constants, and the one
 gate that is this tool's alone -- the self-analysis, `gates/self_gate.rs`, on
@@ -302,8 +319,10 @@ core's tests only.
 
 Whatever technology core needs is a port: a trait in `core/src/traits/`
 (`SourceTree`, `WorkspaceReader`, `ReportRenderer`), the data it speaks in
-`core/src/workspace/` or beside its user, an in-memory fake for core's tests in
-`core/tests/support/`, and the real adapter in `cli/src/system/`, composed in
+`core/src/workspace/` or beside the trait in `core/src/traits/` -- the report
+and its failure, beside `ReportRenderer` -- so the folders that implement and
+call the ports depend on `traits/`, and it on none of them; an in-memory fake for core's tests in
+`core/tests/traits/support/`, and the real adapter in `cli/src/system/`, composed in
 `cli`'s `EntryPoint`. Paths in core are `SourcePath`s, text whose only
 separator is `/`; `cli`'s `PortablePath` converts at the edge, and a `.rs` path
 that is not UTF-8 fails the run rather than being skipped. core's failures are

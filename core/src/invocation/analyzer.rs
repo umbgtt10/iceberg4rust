@@ -14,8 +14,8 @@ use crate::analysis::helper_struct_kind::HelperStructKind;
 use crate::analysis::private_function_collector::PrivateFunctionCollector;
 use crate::analysis::private_helper_classifier::PrivateHelperClassifier;
 use crate::invocation::parse_failure::ParseFailure;
-use crate::reporting::file_metrics::FileMetrics;
-use crate::reporting::private_function_report::PrivateFunctionReport;
+use crate::traits::file_metrics::FileMetrics;
+use crate::traits::private_function_report::PrivateFunctionReport;
 
 #[derive(Default)]
 pub struct Analyzer;

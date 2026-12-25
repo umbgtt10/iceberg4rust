@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::InMemorySourceTree;
+use crate::traits::support::in_memory_source_tree::InMemorySourceTree;
 use iceberg4rust::invocation::analyzer::Analyzer;
 use iceberg4rust::invocation::package_analyzer::PackageAnalyzer;
 use iceberg4rust::invocation::package_context::PackageContext;
