@@ -197,6 +197,8 @@ a fresh checkout. Stage 2 runs `cargo xtask stage2`,
 which runs, in this order: the technology-free core gate (core's manifest,
 crate-root attributes and the std it may not reach), `cargo stern4rust` (house
 coding rules, all of them), `cargo shear` (every declared dependency used),
+`cargo octopus4rust` (no struct writes two of its injected collaborators on one
+path, or tangles them, beyond a threshold or `octopus4rust-baseline.json`),
 `cargo mudball4rust` (every import between files and every dependency between
 crates follows the folder tree as one DAG, against `mudball4rust-baseline.json`),
 `cargo dry4rust` (no duplicated code in `core/src` and `cli/src` beyond
@@ -217,6 +219,7 @@ Required tools, none of which come with `cargo` itself:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` |
+| `cargo-octopus4rust` | `cargo install cargo-octopus4rust` |
 | `cargo-mudball4rust` | `cargo install cargo-mudball4rust` |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` |

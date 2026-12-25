@@ -78,6 +78,7 @@ gates in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct holding injected collaborators write two of them on one path in more methods, or tangle them more, than a threshold or its baseline allows |
 | `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -131,6 +132,15 @@ refuses an entry without its reason in the same table's `reasons`. The one
 today is `proc-macro2`, declared for its `span-locations` feature: core reads
 line numbers from syn's spans, and only that feature gives a span its line.
 Pinned at 1.14.0, as CI installs it.
+
+octopus4rust runs **after cargo-shear** and before mudball4rust, for
+stern4rust's reason: its corrections move methods off a struct and create
+files, which the folder rule then measures. It reads every member and measures
+each struct holding injected collaborators -- its arms -- by its crossings, the
+methods whose path writes two arms, and its knot, the arms each method writes
+beyond the first, and fails on a figure at a threshold (the tool's defaults) or
+above `octopus4rust-baseline.json`. No struct reached one when the gate arrived
+(2026-12-25), so there is no baseline file.
 
 mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
 it reads, and before dry4rust, for stern4rust's reason: its corrections are
@@ -209,6 +219,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-octopus4rust`
 `cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
@@ -228,7 +239,7 @@ orchestration in Rust rather than shell text-parsing. `.github/workflows/ci.yml`
 runs both stages on all three for every pull request and every push to `main`.
 
 The gates come from serge4rust, the house's gates as a library, from crates.io
-as `serge4rust = "0.3.6"`: the gates, the stage that runs them, the command
+as `serge4rust = "0.3.7"`: the gates, the stage that runs them, the command
 runner, the failures, crap4rust's report and the commit scoring. `xtask` keeps
 `main.rs`, which configures them with this repository's constants, and the one
 gate that is this tool's alone -- the self-analysis, `gates/self_gate.rs`, on

@@ -14,6 +14,7 @@ use serge4rust::gates::dry_gate::DryGate;
 use serge4rust::gates::gate::Gate;
 use serge4rust::gates::grout_gate::GroutGate;
 use serge4rust::gates::mudball_gate::MudballGate;
+use serge4rust::gates::octopus_gate::OctopusGate;
 use serge4rust::gates::shear_gate::ShearGate;
 use serge4rust::gates::shuck_gate::ShuckGate;
 use serge4rust::gates::stage::Stage;
@@ -142,6 +143,12 @@ fn run_stage2() -> ExitCode {
     // corrections edit manifests only, so they move nothing the gates behind it
     // measure, and it costs a second.
     let shear = ShearGate::new(&runner, manifest_path.clone());
+    // Then the octopus structs: no struct holding injected collaborators may
+    // write two of them on one path in more methods, or tangle them more, than
+    // a threshold or octopus4rust-baseline.json allows. Before mudball4rust,
+    // for stern4rust's reason: its corrections move methods and create files,
+    // which the folder rule then measures.
+    let octopus = OctopusGate::new(&runner, manifest_path.clone());
     // Then the dependency DAG: every import between a crate's files, and every
     // dependency between the workspace's crates, dev-dependencies included,
     // following the folder tree, against mudball4rust-baseline.json. After
@@ -186,7 +193,8 @@ fn run_stage2() -> ExitCode {
     let deny = DenyGate::new(&runner, manifest_path, DENY_FETCH_ATTEMPTS);
 
     let gates: Vec<&dyn Gate> = vec![
-        &boundary, &stern, &grout, &shuck, &shear, &mudball, &dry, &crap, &twin, &self_gate, &deny,
+        &boundary, &stern, &grout, &shuck, &shear, &octopus, &mudball, &dry, &crap, &twin,
+        &self_gate, &deny,
     ];
 
     match Stage::new(gates).run() {
